@@ -93,7 +93,6 @@ def gql_load(token):
                 followers=u["followers"]["totalCount"],
                 contributed=u["repositoriesContributedTo"]["totalCount"],
                 years=max(1, (dt.date.today() - dt.date.fromisoformat(u["createdAt"][:10])).days // 365),
-                langs=sorted(((k, v[0], v[1]) for k, v in langs.items()), key=lambda x: -x[1])[:7],
                 approx=False)
 
 

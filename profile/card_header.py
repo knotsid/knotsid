@@ -23,7 +23,7 @@ def build(st):
 
     # meta chips
     chips = [f"{st['repos']} public repos", f"{st['followers']} followers", f"{st['stars']} stars",
-             f"{st['prs']} PRs · {st['issues']} issues", "Kanpur, India"]
+             f"{st['prs']} PRs · {st['issues']} issues", "India"]
     x = 56.0
     y, ch = 198, 30
     for i, c in enumerate(chips):

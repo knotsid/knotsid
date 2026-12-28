@@ -11,16 +11,14 @@ from engine import *          # card, icon, esc, ICONS, palette, BASE_CSS, REDUC
 
 GROUPS = [
     ("LANGUAGES", TANG, [
-        {"slug": "python", "label": "Python"},
         {"slug": "javascript", "label": "JavaScript"},
-        {"slug": "cplusplus", "label": "C++"},
-        {"slug": "html5", "label": "HTML5"},
-        {"slug": "css", "label": "CSS3"},
+        {"slug": "typescript", "label": "TypeScript"},
+        {"slug": "python", "label": "Python"},
     ]),
     ("DATA  ·  BI", BUTTER, [
         {"mono": "BI", "label": "Power BI", "color": "#F2C811"},
         {"mono": "DB", "label": "Databricks", "color": "#FF6B4A"},
-        {"mono": "SQL", "label": "SQL", "color": "#7FB4FF"},
+        {"mono": "SQL", "label": "T-SQL", "color": "#7FB4FF"},
         {"mono": "XL", "label": "Excel", "color": "#57A773"},
         {"slug": "mysql", "label": "MySQL"},
     ]),

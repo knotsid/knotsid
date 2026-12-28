@@ -27,7 +27,7 @@ def build(st):
     body = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{BG}" stroke="{LINE}"/>'
             f'<circle cx="32" cy="32" r="6.5" fill="#ff5f57"/><circle cx="54" cy="32" r="6.5" fill="#ffbd2e"/>'
             f'<circle cx="76" cy="32" r="6.5" fill="#28c940"/>'
-            f'<text x="102" y="37" class="m" font-size="12.5" fill="{MUTE}">knotsid@kanpur: ~/about</text>'
+            f'<text x="102" y="37" class="m" font-size="12.5" fill="{MUTE}">knotsid@dev: ~/about</text>'
             f'<line x1="20" y1="56" x2="{W - 20}" y2="56" stroke="{LINE}"/>')
     y = 96
     last_y, last_w = y, 0
