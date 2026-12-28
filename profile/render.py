@@ -19,7 +19,7 @@ from engine import BASE_CSS, REDUCED
 
 OUT = os.path.join(HERE, "cards")
 os.makedirs(OUT, exist_ok=True)
-CARDS = ["stack", "stats", "streak", "contrib", "activity", "coding", "repos", "connect"]
+CARDS = ["header", "about", "stack", "stats", "streak", "contrib", "activity", "coding", "repos", "connect"]
 USER = engine.USER
 
 FONT_FAM = {"b5": ("Bricolage Grotesque", 500), "b7": ("Bricolage Grotesque", 700),
