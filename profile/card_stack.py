@@ -46,11 +46,13 @@ def build(st):
         n = len(items)
         total_w = n * ts + (n - 1) * gap
         sx = (W - total_w) / 2.0
-        # centred category label with flanking hairlines
+        # centred category label with flanking hairlines — rules placed clear of the text
+        hw = tw("mo", gname, 12.5) + 3 * len(gname)        # rendered width incl. letter-spacing
+        half = hw / 2 + 16                                  # text half-width + gap before each rule
         body += (f'<text x="{W/2:.0f}" y="{y-16:.0f}" text-anchor="middle" class="m" '
                  f'font-size="12.5" letter-spacing="3" fill="{gcol}">{esc(gname)}</text>')
-        body += (f'<rect x="{W/2-104:.0f}" y="{y-20:.0f}" width="66" height="1.5" fill="{LINE}"/>'
-                 f'<rect x="{W/2+38:.0f}" y="{y-20:.0f}" width="66" height="1.5" fill="{LINE}"/>')
+        body += (f'<rect x="{W/2 - half - 66:.0f}" y="{y-20:.0f}" width="66" height="1.5" fill="{LINE}"/>'
+                 f'<rect x="{W/2 + half:.0f}" y="{y-20:.0f}" width="66" height="1.5" fill="{LINE}"/>')
         for k, it in enumerate(items):
             x = sx + k * (ts + gap)
             delay = 0.06 + ri * 0.12 + k * 0.05
