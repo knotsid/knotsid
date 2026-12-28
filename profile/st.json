@@ -3042,34 +3042,35 @@
 {
 "slug": "leetcode",
 "name": "LeetCode",
-"num": "\u2014",
-"label": "add your stats",
-"frac": 0.0,
-"color": "#FF8A3D"
+"handle": "notsid",
+"num": "162",
+"label": "problems solved",
+"sub": "76 easy · 75 medium · 11 hard",
+"frac": 0.54,
+"color": "#FFA116",
+"url": "https://leetcode.com/u/notsid/"
 },
 {
 "slug": "codechef",
 "name": "CodeChef",
-"num": "\u2014",
-"label": "add your stats",
-"frac": 0.0,
-"color": "#FF9EB1"
+"handle": "notsid",
+"num": "1643",
+"label": "rating · 3★",
+"sub": "highest · 14 solved",
+"frac": 0.66,
+"color": "#F76B1C",
+"url": "https://www.codechef.com/users/notsid"
 },
 {
 "slug": "geeksforgeeks",
 "name": "GeeksforGeeks",
-"num": "\u2014",
-"label": "add your stats",
-"frac": 0.0,
-"color": "#8FD694"
-},
-{
-"slug": "hackerrank",
-"name": "HackerRank",
-"num": "\u2014",
-"label": "add your stats",
-"frac": 0.0,
-"color": "#FFD45C"
+"handle": "notsid",
+"num": "272",
+"label": "problems solved",
+"sub": "score 833 · rank 81",
+"frac": 0.91,
+"color": "#2F9E44",
+"url": "https://www.geeksforgeeks.org/profile/notsid"
 }
 ],
 "links": [
