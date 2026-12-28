@@ -62,7 +62,7 @@ def build(st):
         call = (f'<g class="tip"><path d="M{bx:.0f} {by + 2:.0f}V{ty}" stroke="{TEXT}" stroke-width="1.2" stroke-dasharray="2 3"/>'
                 f'<rect x="{lx:.0f}" y="{ty}" width="{lw:.0f}" height="28" rx="8" fill="{TEXT}"/>'
                 f'<text x="{lx + 12:.0f}" y="{ty + 18}" class="m" font-size="12" fill="{BG}">{esc(lab)}</text></g>')
-    body = card(W, H, f"≈{st['total']} contributions in the last year", "CONTRIBUTION TETRIS")
+    body = card(W, H, f"{'≈' if st.get('approx') else ''}{st['total']:,} contributions in the last year", "CONTRIBUTION TETRIS")
     body += crane + labels + cells + sweep + call
     lx = W - 32 - 6 * 21 - 82
     body += f'<text x="{lx}" y="{H - 26}" class="m" font-size="12" fill="{DIM}">Less</text>'

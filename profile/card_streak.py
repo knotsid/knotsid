@@ -15,7 +15,7 @@ def build(st):
     cs, ce = st["cur_start"], st["cur_end"]
     ls, le = st["long_start"], st["long_end"]
     body = card(W, H)
-    cols = [(f"≈{st['total']:,}", "Total Contributions", "last 12 months"),
+    cols = [(f"{'≈' if st.get('approx') else ''}{st['total']:,}", "Total Contributions", "last 12 months"),
             (f"{cur}", "Current Streak", f"{fmt(cs)} – {fmt(ce)}" if cur else "start one today"),
             (f"{longest}", "Longest Streak", f"all-time · {fmt(ls)} – {fmt(le)}")]
     for k, (v, lab, sub) in enumerate(cols):
