@@ -124,10 +124,25 @@ def gql_load(token):
     cur, cs, ce, longest, ls, le = engine.streaks(days)
     if longest < base["longest_streak"]:        # calendar window is ~1yr; keep the all-time record
         longest, ls, le = base["longest_streak"], base["long_start"], base["long_end"]
+    # featured repos: live stars / language / description (curated copy in st.json is kept when set)
+    by_name = {n["name"].lower(): n for n in u["repositories"]["nodes"]}
+    featured = []
+    for f in base["featured"]:
+        n = by_name.get(f["name"].lower())
+        if n:
+            pl = n["primaryLanguage"] or {}
+            f = dict(f, stars=n["stargazerCount"],
+                     desc=f["desc"] or (n["description"] or ""),
+                     lang=pl.get("name") or f["lang"],
+                     color=pl.get("color") or f["color"])
+        featured.append(f)
+    langs_l = sorted(([k, v[0], v[1]] for k, v in langs.items()), key=lambda x: -x[1])
     return dict(base,
                 days=days, levels=levels, total=cal["totalContributions"],
                 current_streak=cur, cur_start=cs, cur_end=ce,
                 longest_streak=longest, long_start=ls, long_end=le,
+                langs=langs_l, featured=featured,
+                active_days=sum(1 for _, c in days if c),
                 commits=cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
                 prs=u["pullRequests"]["totalCount"], issues=u["issues"]["totalCount"],
                 repos=u["repositories"]["totalCount"],
