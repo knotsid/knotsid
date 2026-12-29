@@ -111,6 +111,7 @@ def gql_load(token):
         raise RuntimeError(str(out["errors"])[:200])
     u = out["data"]["user"]; cc = u["contributionsCollection"]; cal = cc["contributionCalendar"]
     days = [[d["date"], d["contributionCount"]] for w in cal["weeks"] for d in w["contributionDays"]]
+    days = [x for x in days if x[0] <= dt.date.today().isoformat()]   # calendar carries future zero-days
     levels = _bucket_levels(days)
     langs = {}
     for n in u["repositories"]["nodes"]:
@@ -119,8 +120,14 @@ def gql_load(token):
             langs.setdefault(k, [0, e["node"]["color"] or "#888888"])
             langs[k][0] += e["size"]
     base = json.load(open(os.path.join(HERE, "st.json"), encoding="utf-8"))  # featured/cp/links
+    # streaks must be recomputed from the LIVE calendar, not inherited from the snapshot
+    cur, cs, ce, longest, ls, le = engine.streaks(days)
+    if longest < base["longest_streak"]:        # calendar window is ~1yr; keep the all-time record
+        longest, ls, le = base["longest_streak"], base["long_start"], base["long_end"]
     return dict(base,
                 days=days, levels=levels, total=cal["totalContributions"],
+                current_streak=cur, cur_start=cs, cur_end=ce,
+                longest_streak=longest, long_start=ls, long_end=le,
                 commits=cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
                 prs=u["pullRequests"]["totalCount"], issues=u["issues"]["totalCount"],
                 repos=u["repositories"]["totalCount"],
