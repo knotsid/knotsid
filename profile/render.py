@@ -55,14 +55,44 @@ def _bucket_levels(days):
     return [[d, (0 if c == 0 else 1 + sum(c > t for t in th))] for d, c in days]
 
 
-GQL = """query($u:String!){user(login:$u){createdAt followers{totalCount}
-  repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST,ISSUE]){totalCount}
-  pullRequests{totalCount} issues{totalCount}
-  repositories(ownerAffiliations:OWNER,first:100,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount
-    nodes{name description url stargazerCount primaryLanguage{name color}
-      languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}
-  contributionsCollection{totalCommitContributions restrictedContributionsCount
-    contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+GQL = """query($u: String!) {
+  user(login: $u) {
+    createdAt
+    followers { totalCount }
+    repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE]) { totalCount }
+    pullRequests { totalCount }
+    issues { totalCount }
+    repositories(ownerAffiliations: OWNER, first: 100, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
+      totalCount
+      nodes {
+        name
+        description
+        url
+        stargazerCount
+        primaryLanguage { name color }
+        languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node { name color }
+          }
+        }
+      }
+    }
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+  }
+}"""
 
 
 def gql_load(token):
