@@ -26,7 +26,7 @@ jobs:
         run: pip install pillow
       - name: Render cards (live GraphQL data via GITHUB_TOKEN)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
         run: python profile/render.py
       - name: Commit refreshed cards
         run: |
