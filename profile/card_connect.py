@@ -8,21 +8,24 @@ from engine import *          # noqa: F401,F403
 
 W, H = 1280, 120              # buttons row only (footer line removed)
 BW, BH, GAP = 230, 64, 24     # button size / gap
+ICY = 20                      # icon box top -> icon centre = ICY+12 = 32 = button centre
+TBASE = 38                    # label baseline -> 16px cap centre ≈ 32 (same axis as icon)
 
 
 def _btn_icon(slug):
-    """Icon block in button-local coords (box at 18,16 size 24)."""
+    """Icon block in button-local coords (24px box at x=18, y=ICY)."""
+    cy = ICY + 12                                       # icon optical centre
     if slug in ICONS:                                    # gmail, github, ...
-        return icon(slug, 18, 16, 24)
+        return icon(slug, 18, ICY, 24)
     if slug == "linkedin":                               # her fallback, verbatim
-        return (f'<rect x="18" y="16" width="24" height="24" rx="5" fill="#0A66C2"/>'
-                f'<text x="30" y="34" text-anchor="middle" class="b" font-weight="700" '
+        return (f'<rect x="18" y="{ICY}" width="24" height="24" rx="5" fill="#0A66C2"/>'
+                f'<text x="30" y="{cy + 6}" text-anchor="middle" class="b" font-weight="700" '
                 f'font-size="14" fill="#fff">in</text>')
     # netlify / Portfolio (no slug in her set): globe on a netlify-teal box
-    return (f'<rect x="18" y="16" width="24" height="24" rx="5" fill="#00C7B7"/>'
+    return (f'<rect x="18" y="{ICY}" width="24" height="24" rx="5" fill="#00C7B7"/>'
             f'<g fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round">'
-            f'<circle cx="30" cy="28" r="7"/><ellipse cx="30" cy="28" rx="3" ry="7"/>'
-            f'<path d="M23 28h14M24.2 24.5h11.6M24.2 31.5h11.6"/></g>')
+            f'<circle cx="30" cy="{cy}" r="7"/><ellipse cx="30" cy="{cy}" rx="3" ry="7"/>'
+            f'<path d="M23 {cy}h14M24.2 {cy - 3.5:.1f}h11.6M24.2 {cy + 3.5:.1f}h11.6"/></g>')
 
 
 def build(st):
@@ -36,7 +39,7 @@ def build(st):
                  f'<g transform="translate({x0 + i * (BW + GAP)} 28)">'
                  f'<rect x=".5" y=".5" width="{BW - 1}" height="{BH - 1}" rx="14" fill="{BG}" stroke="{LINE}"/>'
                  f'{_btn_icon(slug)}'
-                 f'<text x="54" y="40" class="b" font-weight="700" font-size="16" fill="{TEXT}">{esc(lab)}</text>'
+                 f'<text x="54" y="{TBASE}" class="b" font-weight="700" font-size="16" fill="{TEXT}">{esc(lab)}</text>'
                  f'<rect x="14" y="{BH - 4}" width="{BW - 28}" height="3" rx="1.5" fill="{col}" '
                  f'class="glow" style="animation-delay:{i * .3:.1f}s"/>'
                  f'</g></a>')
