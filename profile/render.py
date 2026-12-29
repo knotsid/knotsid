@@ -96,12 +96,17 @@ GQL = """query($u: String!) {
 
 
 def gql_load(token):
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": GQL, "variables": {"u": USER}}).encode(),
-        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json",
-                 "User-Agent": "profile-render"})
-    out = json.load(urllib.request.urlopen(req, timeout=30))
+    # Fetch via `gh api graphql` (Go HTTP client, fresh data) instead of urllib:
+    # during year-end recalculation GitHub's edge serves STALE contribution data
+    # to Python HTTP clients but fresh data to gh. gh is preinstalled on runners.
+    import subprocess
+    env = dict(os.environ, GH_TOKEN=token)
+    proc = subprocess.run(
+        ["gh", "api", "graphql", "-f", f"query={GQL}", "-f", f"u={USER}"],
+        capture_output=True, text=True, env=env, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr[:200])
+    out = json.loads(proc.stdout)
     if "errors" in out:
         raise RuntimeError(str(out["errors"])[:200])
     u = out["data"]["user"]; cc = u["contributionsCollection"]; cal = cc["contributionCalendar"]
