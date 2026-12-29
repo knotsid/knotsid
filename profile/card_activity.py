@@ -6,16 +6,17 @@ from engine import *
 
 def build(st):
     W, H = 1280, 400
-    days = st["days"][-60:]
+    DAYS = 30
+    days = st["days"][-DAYS:]
     vals = [c for _, c in days]
     mx = max(vals) or 1
     x0, x1, y1, ht = 90, W - 110, H - 70, 210
     dx, dy = 20, -14
     pts = [(x0 + (x1 - x0) * i / (len(vals) - 1), y1 - ht * v / mx) for i, v in enumerate(vals)]
-    body = card(W, H, "Contribution Activity", "LAST 60 DAYS · 3D")
+    body = card(W, H, "Contribution Activity", f"LAST {DAYS} DAYS · 3D")
     # isometric floor grid
-    for k in range(0, 61, 5):
-        x = x0 + (x1 - x0) * k / 60
+    for k in range(0, DAYS + 1, 5):
+        x = x0 + (x1 - x0) * k / DAYS
         body += f'<path d="M{x:.0f} {y1}l{dx} {dy}" stroke="{LINE}"/>'
     for k in range(4):
         body += f'<path d="M{x0 + dx * k / 3:.0f} {y1 + dy * k / 3:.0f}H{x1 + dx * k / 3:.0f}" stroke="{LINE}"/>'
